@@ -10,7 +10,8 @@
     --gris-carbon: #2C3E50;
     --blanco-puro: #FFFFFF;
     --gris-claro: #F8F9FA;
-    --gris-medio: #6C757D;
+    --gris-medio: #5C636A;
+    --ambar-texto: #A0610A; /* ámbar para texto sobre fondo claro (≥4.5:1) */
     --negro-suave: #212529;
     
     /* Tipografía ACTUALIZADA: Rubik + Figtree */
@@ -121,7 +122,11 @@ h1, h2, h3, h4, h5, h6 {
     left: 0;
     right: 0;
     z-index: var(--z-fixed);
-    transition: transform var(--transition-base) ease;
+    transition: background-color var(--transition-base) ease;
+}
+
+.header.header-scrolled {
+    background: rgba(255, 255, 255, 0.97);
 }
 
 .header-content {
@@ -153,7 +158,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .nav-link:hover {
-    color: var(--amarillo-hover);
+    color: var(--ambar-texto);
 }
 
 .nav-link::after {
@@ -189,7 +194,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .phone-link:hover {
-    color: var(--amarillo-hover);
+    color: var(--ambar-texto);
 }
 
 /* ==========================================
@@ -669,8 +674,9 @@ h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
     font-size: clamp(1.5rem, 4vw, 2rem);
     font-weight: var(--font-weight-bold);
-    color: var(--amarillo-hover);
+    color: var(--ambar-texto);
     display: block;
+    font-variant-numeric: tabular-nums;
 }
 
 .stat-label {
@@ -724,7 +730,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .faq-question i {
     transition: transform var(--transition-base) ease;
-    color: var(--amarillo-hover);
+    color: var(--ambar-texto);
     font-size: 1rem;
     flex-shrink: 0;
     margin-left: var(--spacing-sm);
@@ -737,11 +743,14 @@ h1, h2, h3, h4, h5, h6 {
 .faq-answer {
     max-height: 0;
     overflow: hidden;
-    transition: max-height var(--transition-base) ease;
+    visibility: hidden;
+    transition: max-height var(--transition-base) ease, visibility 0s linear var(--transition-base);
 }
 
 .faq-item.active .faq-answer {
     max-height: 300px;
+    visibility: visible;
+    transition: max-height var(--transition-base) ease, visibility 0s;
 }
 
 .faq-answer p {
@@ -847,7 +856,7 @@ h1, h2, h3, h4, h5, h6 {
 .contacto-form input,
 .contacto-form textarea {
     padding: var(--spacing-md);
-    border: 2px solid #ddd;
+    border: 2px solid #8A9199;
     border-radius: var(--border-radius-md);
     font-size: 1rem;
     font-family: var(--font-body);
@@ -855,10 +864,27 @@ h1, h2, h3, h4, h5, h6 {
     width: 100%;
 }
 
-.contacto-form input:focus,
-.contacto-form textarea:focus {
-    outline: none;
-    border-color: var(--amarillo-hover);
+.contacto-form input:focus-visible,
+.contacto-form textarea:focus-visible {
+    outline: 3px solid var(--gris-carbon);
+    outline-offset: 2px;
+    border-color: var(--gris-carbon);
+}
+
+.contacto-form label {
+    font-weight: var(--font-weight-semibold);
+    color: var(--gris-carbon);
+    margin-bottom: var(--spacing-xs);
+}
+
+.contacto-form .requerido {
+    font-weight: var(--font-weight-normal);
+    color: var(--gris-medio);
+    font-size: 0.9rem;
+}
+
+.contacto-form textarea::placeholder {
+    color: var(--gris-medio);
 }
 
 .contacto-form textarea {
@@ -882,6 +908,11 @@ h1, h2, h3, h4, h5, h6 {
     text-align: center;
     min-height: 50px;
     -webkit-tap-highlight-color: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-xs);
+    text-decoration: none;
 }
 
 .btn-whatsapp:hover {
@@ -960,15 +991,19 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .ubicacion-link {
-    color: var(--amarillo-principal);
-    text-decoration: none;
+    color: var(--gris-carbon);
+    text-decoration: underline;
+    text-decoration-color: var(--amarillo-hover);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    display: inline-block;
+    padding-block: 10px;
     font-weight: var(--font-weight-medium);
     transition: color var(--transition-base) ease;
 }
 
 .ubicacion-link:hover {
-    color: var(--amarillo-hover);
-    text-decoration: underline;
+    color: var(--ambar-texto);
 }
 
 .horarios-list p,
@@ -986,7 +1021,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .coordenadas {
-    font-family: 'Courier New', monospace;
+    font-variant-numeric: tabular-nums;
     font-size: 1.1rem;
     font-weight: var(--font-weight-bold);
     color: var(--gris-carbon);
@@ -1015,15 +1050,19 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .contacto-directo a {
-    color: var(--amarillo-principal);
-    text-decoration: none;
+    color: var(--gris-carbon);
+    text-decoration: underline;
+    text-decoration-color: var(--amarillo-hover);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    display: inline-block;
+    padding-block: 10px;
     font-weight: var(--font-weight-medium);
     transition: color var(--transition-base) ease;
 }
 
 .contacto-directo a:hover {
-    color: var(--amarillo-hover);
-    text-decoration: underline;
+    color: var(--ambar-texto);
 }
 
 /* ==========================================
@@ -1121,7 +1160,7 @@ h1, h2, h3, h4, h5, h6 {
     padding-top: var(--spacing-lg);
     text-align: center;
     font-size: 0.85rem;
-    color: rgba(255, 255, 255, 0.5);
+    color: rgba(255, 255, 255, 0.75);
 }
 
 /* ==========================================
@@ -1299,4 +1338,279 @@ section {
         flex: 0 0 260px;
         width: 260px;
     }
+}
+
+/* ==========================================
+   ACCESIBILIDAD Y MÓVIL (auditoría 2026-12)
+   ========================================== */
+
+/* Enlace para saltar al contenido: visible solo con teclado */
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: var(--spacing-sm);
+    z-index: calc(var(--z-tooltip) + 1);
+    background: var(--gris-carbon);
+    color: var(--blanco-puro);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--border-radius-md);
+    font-weight: var(--font-weight-semibold);
+    text-decoration: none;
+}
+
+.skip-link:focus {
+    top: var(--spacing-sm);
+}
+
+main:focus {
+    outline: none;
+}
+
+/* Foco visible y coherente en toda la página */
+:focus-visible {
+    outline: 3px solid var(--gris-carbon);
+    outline-offset: 3px;
+}
+
+.hero :focus-visible,
+.footer :focus-visible {
+    outline-color: var(--amarillo-principal);
+}
+
+::selection {
+    background: var(--amarillo-principal);
+    color: var(--negro-suave);
+}
+
+.logo {
+    display: block;
+    border-radius: var(--border-radius-sm);
+}
+
+/* Anclas: el header fijo no tapa el título de la sección */
+#horarios,
+#presupuesto,
+section[id] {
+    scroll-margin-top: 96px;
+}
+
+/* Menú móvil */
+.mobile-menu-btn {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: none;
+    border-radius: var(--border-radius-md);
+    background: transparent;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-menu-bar {
+    display: block;
+    width: 24px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--gris-carbon);
+    transition: transform var(--transition-base) ease, opacity var(--transition-fast) ease;
+}
+
+.mobile-menu-btn[aria-expanded="true"] .mobile-menu-bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.mobile-menu-btn[aria-expanded="true"] .mobile-menu-bar:nth-child(2) {
+    opacity: 0;
+}
+
+.mobile-menu-btn[aria-expanded="true"] .mobile-menu-bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+.nav.mobile-active {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--blanco-puro);
+    box-shadow: var(--shadow-md);
+    padding: var(--spacing-xs) var(--container-padding-mobile) var(--spacing-sm);
+}
+
+.nav.mobile-active .nav-link {
+    display: block;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--gris-claro);
+}
+
+.nav.mobile-active .nav-link::after {
+    display: none;
+}
+
+.header-actions {
+    gap: var(--spacing-xs);
+}
+
+.phone-link {
+    min-height: 44px;
+}
+
+@media (min-width: 768px) {
+    .mobile-menu-btn {
+        display: none;
+    }
+
+    .header-actions {
+        gap: var(--spacing-md);
+    }
+}
+
+/* Carrusel: botón de pausa e indicadores pulsables */
+.carousel-btn.pause {
+    background: var(--blanco-puro);
+    border: 2px solid var(--amarillo-principal);
+    font-size: 1rem;
+}
+
+.carousel-btn.pause:hover {
+    background: var(--amarillo-principal);
+}
+
+.testimonios-container {
+    touch-action: pan-y;
+    cursor: grab;
+}
+
+.testimonios-container:active {
+    cursor: grabbing;
+}
+
+.carousel-indicator {
+    width: 28px;
+    height: 28px;
+    padding: 8px;
+    background-clip: content-box;
+    background-color: #8A9199;
+}
+
+.carousel-indicator.active {
+    background-color: var(--amarillo-hover);
+    transform: none;
+}
+
+.carousel-indicators {
+    gap: 0;
+}
+
+/* Enlaces de contacto con área táctil suficiente */
+.info-text a {
+    color: inherit;
+    text-decoration: none;
+    display: inline-block;
+    padding-block: 10px;
+    margin-block: -10px;
+}
+
+.info-text a:hover {
+    color: var(--ambar-texto);
+}
+
+.footer-contact a {
+    display: inline-block;
+    padding-block: 10px;
+    margin-block: -10px;
+}
+
+/* El botón flotante de WhatsApp no tapa el pie en móvil */
+.footer {
+    padding-bottom: calc(var(--spacing-xl) + 72px);
+}
+
+@media (min-width: 768px) {
+    .footer {
+        padding-bottom: var(--spacing-lg);
+    }
+}
+
+/* Aparición de tarjetas: solo si el JS la ha activado */
+.anim-listo .servicio-card:not(.fade-in-up),
+.anim-listo .stat-item:not(.fade-in-up) {
+    opacity: 0;
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Movimiento reducido: sin desplazamientos animados ni efectos de escala */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .fade-in-up {
+        animation: none;
+    }
+
+    .testimonios-container {
+        transition: none;
+    }
+
+    .testimonio-card,
+    .carousel-btn,
+    .btn-whatsapp,
+    .whatsapp-float,
+    .mobile-menu-bar {
+        transition: none;
+    }
+
+    .carousel-btn:hover:not(:disabled),
+    .btn-whatsapp:hover,
+    .whatsapp-float:hover {
+        transform: none;
+    }
+}
+
+/* Página 404 */
+.pagina-404 {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-xl) var(--container-padding-mobile);
+    text-align: center;
+    background: var(--gris-claro);
+}
+
+.pagina-404 h1 {
+    color: var(--gris-carbon);
+    font-size: clamp(1.75rem, 5vw, 2.5rem);
+    margin-bottom: 0;
+}
+
+.pagina-404 p {
+    color: var(--gris-medio);
+    max-width: 40ch;
+}
+
+.pagina-404-contacto a {
+    color: var(--gris-carbon);
+    font-weight: var(--font-weight-semibold);
+}
+
+/* Tarjetas de opinión: nunca más anchas que el carrusel en móviles estrechos */
+.testimonio-card {
+    width: min(300px, 100%);
+    min-width: 0;
+    flex: 0 0 min(300px, 100%);
 }
