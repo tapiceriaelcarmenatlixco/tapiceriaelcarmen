@@ -242,6 +242,16 @@ function initCarrusel() {
     arrancar();
 }
 
+// ---------- Fotos que aún no existen ----------
+// Si una foto no carga, su contenedor muestra la marca en lugar del icono roto.
+function initFotos() {
+    document.querySelectorAll('.nosotros-img').forEach((img) => {
+        const marcar = () => img.parentElement.classList.add('sin-foto');
+        if (img.complete && img.naturalWidth === 0) marcar();
+        else img.addEventListener('error', marcar);
+    });
+}
+
 // ---------- Arranque ----------
 document.addEventListener('DOMContentLoaded', () => {
     const anio = document.getElementById('current-year');
@@ -253,4 +263,5 @@ document.addEventListener('DOMContentLoaded', () => {
     initAparicion();
     initCarrusel();
     initFormulario();
+    initFotos();
 });

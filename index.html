@@ -18,6 +18,7 @@
     
     <!-- FAVICONS OPTIMIZADOS PARA GOOGLE SERPS (Rutas Absolutas) -->
     <!-- Google prefiere múltiplos de 48px. El de 96x96 es ideal. -->
+    <link rel="icon" type="image/svg+xml" href="/assets/img/logo-marca.svg">
     <link rel="icon" type="image/png" sizes="96x96" href="https://tapiceriaelcarmen.com/assets/img/favicon-96x96.png">
     <link rel="icon" href="https://tapiceriaelcarmen.com/favicon.ico" sizes="any">
     <link rel="apple-touch-icon" href="https://tapiceriaelcarmen.com/assets/img/apple-touch-icon.png">
@@ -28,9 +29,10 @@
     <!-- TIPOGRAFÍA: Rubik (Títulos) + Figtree (Cuerpo) -->
     <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&family=Rubik:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=2">
     
     <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#1F5E63">
     
     <!-- SCHEMA.ORG JSON-LD -->
     <script type="application/ld+json">
@@ -92,7 +94,11 @@
         <div class="container">
             <div class="header-content">
                 <a href="#inicio" class="logo" aria-label="Tapicería El Carmen, ir al inicio">
-                    <img src="/assets/img/tapiceriaelcarmen-logo.png" alt="" class="logo-img" width="54" height="50">
+                    <img src="/assets/img/logo-marca.svg" alt="" class="logo-img" width="44" height="44">
+                    <span class="logo-texto" aria-hidden="true">
+                        <span class="logo-nombre">El Carmen</span>
+                        <span class="logo-oficio">Tapicería</span>
+                    </span>
                 </a>
                 <nav class="nav" id="menu-principal" aria-label="Principal">
                     <a href="#inicio" class="nav-link">Inicio</a>
@@ -101,9 +107,9 @@
                     <a href="#presupuesto" class="nav-link presupuesto-nav">Presupuesto</a>
                 </nav>
                 <div class="header-actions">
-                    <a href="tel:+522441130181" class="phone-link">
+                    <a href="tel:+522441130181" class="phone-link" aria-label="Llamar al 244 113 0181">
                         <i class="fas fa-phone" aria-hidden="true"></i>
-                        244 113 0181
+                        <span class="phone-numero">244 113 0181</span>
                     </a>
                     <button type="button" class="mobile-menu-btn" aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menú">
                         <span class="mobile-menu-bar" aria-hidden="true"></span>
@@ -118,34 +124,33 @@
     <main id="contenido" tabindex="-1">
     <!-- Hero Section -->
     <section id="inicio" class="hero">
-        <div class="hero-background">
-            <div class="hero-overlay"></div>
-        </div>
-        <div class="container">
+        <div class="container hero-grid">
             <div class="hero-content">
                 <h1 class="hero-title">Tapicería El Carmen</h1>
                 <p class="hero-subtitle">Tapizados hechos a tu medida, sin complicaciones</p>
-                <div class="hero-features">
-                    <div class="feature-item">
+                <ul class="hero-features">
+                    <li class="feature-item">
                         <i class="fas fa-wrench" aria-hidden="true"></i>
                         <span>Modificaciones de Muebles</span>
-                    </div>
-                    <div class="feature-item">
+                    </li>
+                    <li class="feature-item">
                         <i class="fas fa-couch" aria-hidden="true"></i>
                         <span>Retapizados</span>
-                    </div>
-                    <div class="feature-item">
+                    </li>
+                    <li class="feature-item">
                         <i class="fas fa-ruler-combined" aria-hidden="true"></i>
                         <span>Diseños a la Medida</span>
-                    </div>
-                </div>
+                    </li>
+                </ul>
                 <div class="hero-actions">
                     <a href="https://wa.me/522441130181?text=Hola%2C%20me%20interesa%20informaci%C3%B3n%20sobre%20sus%20servicios%20de%20tapicer%C3%ADa" class="btn-whatsapp" target="_blank" rel="noopener" aria-label="Más información por WhatsApp">
                         <i class="fab fa-whatsapp" aria-hidden="true"></i>
                         Más información
                     </a>
+                    <a href="#servicios" class="hero-link">Ver servicios</a>
                 </div>
             </div>
+            <div class="hero-media" role="img" aria-label="Trabajo de tapicería del taller El Carmen"></div>
         </div>
     </section>
 
@@ -521,8 +526,14 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-section">
-                    <img src="/assets/img/tapiceriaelcarmen-logo.png" alt="Logo Tapicería El Carmen Atlixco" class="footer-logo" width="150" height="138" loading="lazy" style="margin-bottom: 1rem;">
-                    <h3 class="footer-title">Tapicería El Carmen</h3>
+                    <div class="footer-marca">
+                        <img src="/assets/img/logo-marca.svg" alt="" class="footer-logo" width="64" height="64" loading="lazy">
+                        <span class="logo-texto logo-texto-claro">
+                            <span class="logo-nombre">El Carmen</span>
+                            <span class="logo-oficio">Tapicería</span>
+                        </span>
+                    </div>
+                    <h3 class="sr-only">Tapicería El Carmen</h3>
                     <p class="footer-text">Tapizados hechos a tu medida en Atlixco. Renovamos tus muebles con acabados profesionales.</p>
                 </div>
                 <div class="footer-section">
@@ -563,6 +574,6 @@
         <i class="fab fa-whatsapp" aria-hidden="true"></i>
     </a>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=2"></script>
 </body>
 </html>
